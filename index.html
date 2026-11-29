@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Mahasiswa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="logo" aria-hidden="true">&#128100;</div>
+    <h1>Profil Mahasiswa</h1>
+  </header>
+
+  <nav aria-label="Menu profil">
+    <ul id="menu">
+      <li><a href="#biodata" data-tab="biodata" class="aktif">Biodata</a></li>
+      <li><a href="#pendidikan" data-tab="pendidikan">Pendidikan</a></li>
+      <li><a href="#pengalaman" data-tab="pengalaman">Pengalaman</a></li>
+      <li><a href="#keahlian" data-tab="keahlian">Keahlian</a></li>
+      <li><a href="#publikasi" data-tab="publikasi">Publikasi</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="konten"><p>Memuat data...</p></section>
+  </main>
+
+  <aside aria-label="Hobi">
+    <h2>Hobi:</h2>
+    <ul id="hobi"></ul>
+  </aside>
+
+  <footer>
+    <address id="sosmed"></address>
+    <p class="copy">&copy; <span id="tahun"></span> All Rights Reserved</p>
+    <p class="namaweb"><strong>Profil Mahasiswa</strong><br><small>Web profil personil &amp; administrasi data</small></p>
+  </footer>
+</div>
+
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data = {};
+
+function tglIndo(s) {
+  const d = new Date(s + 'T00:00:00');
+  return isNaN(d) ? s : d.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+}
+function tabel(kepala, baris) {
+  if (!baris.length) return '<p>Belum ada data.</p>';
+  return '<table><thead><tr>' + kepala.map(k => `<th>${k}</th>`).join('') + '</tr></thead><tbody>' +
+    baris.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+}
+const tampil = {
+  biodata: d => {
+    const b = d.biodata[0];
+    if (!b) return '<p>Belum ada data.</p>';
+    return `<h2>Biodata</h2><dl>
+      <dt>NIM:</dt><dd>${esc(b.nim)}</dd>
+      <dt>Nama:</dt><dd>${esc(b.nama)}</dd>
+      <dt>Agama:</dt><dd>${esc(b.agama)}</dd>
+      <dt>Tanggal Lahir:</dt><dd>${esc(tglIndo(b.tanggal_lahir))}</dd>
+      <dt>Tempat Lahir:</dt><dd>${esc(b.tempat_lahir)}</dd></dl>`;
+  },
+  pendidikan: d => '<h2>Pendidikan</h2>' + tabel(['Jenjang','Institusi','Tahun'], d.pendidikan.map(r => [r.jenjang, r.institusi, r.tahun])),
+  pengalaman: d => '<h2>Pengalaman</h2>' + tabel(['Posisi','Instansi','Periode'], d.pengalaman.map(r => [r.posisi, r.instansi, r.periode])),
+  keahlian:   d => '<h2>Keahlian</h2>'   + tabel(['Keahlian','Tingkat'], d.keahlian.map(r => [r.nama_keahlian, r.tingkat])),
+  publikasi:  d => '<h2>Publikasi</h2>'  + tabel(['Judul','Penerbit','Tahun'], d.publikasi.map(r => [r.judul, r.penerbit, r.tahun]))
+};
+
+function pilih(tab) {
+  if (!tampil[tab]) tab = 'biodata';
+  document.getElementById('konten').innerHTML = tampil[tab](data);
+  document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('aktif', a.dataset.tab === tab));
+}
+
+fetch('api.php')
+  .then(r => { if (!r.ok) throw new Error('Gagal memuat data'); return r.json(); })
+  .then(d => {
+    data = d;
+    document.getElementById('hobi').innerHTML = d.hobi.map(h => `<li>${esc(h.nama_hobi)}</li>`).join('') || '<li>-</li>';
+    document.getElementById('sosmed').innerHTML = d.sosmed.map(s => `${esc(s.platform)}: ${esc(s.akun)}`).join('<br>');
+    pilih(location.hash.slice(1));
+  })
+  .catch(e => { document.getElementById('konten').innerHTML = `<p class="error">${esc(e.message)}. Pastikan server PHP &amp; database aktif.</p>`; });
+
+document.getElementById('menu').addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.tab); pilih(a.dataset.tab);
+});
+document.getElementById('tahun').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

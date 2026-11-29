@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e9eef3; color: #222; }
+.wrapper { max-width: 1200px; margin: 0 auto; padding: 8px; display: grid; gap: 8px; grid-template-columns: 1fr; }
+
+header, nav, main, aside, footer { background: #fff; border: 1px solid #b7d4e0; padding: 12px; min-width: 0; }
+header { background: #eee; display: flex; align-items: center; gap: 16px; }
+header h1 { margin: 0; font-size: 1.4rem; }
+.logo { width: 56px; height: 56px; display: grid; place-items: center; font-size: 32px; border: 2px solid #4a86c5; color: #4a86c5; background: #f4f9ff; flex: none; }
+
+nav ul, aside ul { list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: 6px 8px; color: #1a4f8a; text-decoration: none; font-style: italic; }
+nav a:hover, nav a.aktif { background: #dcebfa; font-weight: bold; }
+aside h2 { margin: 0 0 6px; font-size: 1rem; font-weight: normal; font-style: italic; }
+aside li { font-style: italic; padding: 2px 0; }
+
+main h2 { margin-top: 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; }
+dt { font-weight: bold; text-align: right; }
+dd { margin: 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+th { background: #eef3f8; }
+.error { color: #b00020; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; }
+footer address, footer p { margin: 0; font-style: normal; }
+footer .namaweb { text-align: right; }
+
+/* Smartphone: semua blok 100% bertumpuk (default) + NAV & ASIDE dapat di-scroll */
+nav, aside { max-height: 150px; overflow-y: auto; }
+
+/* Tablet portrait: NAV horizontal 100% */
+@media (min-width: 600px) and (orientation: portrait) {
+  nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  nav, aside { max-height: none; }
+  aside ul { display: flex; gap: 16px; }
+}
+
+/* Tablet landscape: NAV 25% | SECTION 75%, ASIDE & FOOTER 100% */
+@media (min-width: 600px) and (orientation: landscape) {
+  .wrapper { grid-template-columns: 25% 1fr; }
+  header, aside, footer { grid-column: 1 / -1; }
+  nav { grid-row: 2; max-height: none; }
+  main { grid-row: 2; }
+  aside { grid-row: 3; max-height: none; }
+  aside ul { display: flex; gap: 16px; }
+}
+
+/* Desktop: NAV 25% | SECTION 50% | ASIDE 25% */
+@media (min-width: 1024px) {
+  .wrapper { grid-template-columns: 25% 1fr 25%; }
+  header, footer { grid-column: 1 / -1; }
+  nav, main, aside { grid-row: 2; grid-column: auto; min-height: 320px; max-height: none; }
+  aside ul { display: block; }
+}
