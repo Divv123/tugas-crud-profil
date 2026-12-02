@@ -38,7 +38,7 @@ CREATE TABLE `biodata` (
   `tanggal_lahir` date NOT NULL,
   `tempat_lahir` varchar(50) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -47,7 +47,7 @@ CREATE TABLE `biodata` (
 
 LOCK TABLES `biodata` WRITE;
 /*!40000 ALTER TABLE `biodata` DISABLE KEYS */;
-INSERT INTO `biodata` VALUES (1,'2025081032','Divy Alviyanto','Islam','2006-05-03','Tangerang');
+INSERT INTO `biodata` VALUES (1,'2025081032','Divy Alviyanto','Islam','2006-05-03','Tangerang'),(3,'2021081022','Daffa','Islam','2006-06-06','Tangerang');
 /*!40000 ALTER TABLE `biodata` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -62,7 +62,7 @@ CREATE TABLE `hobi` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `nama_hobi` varchar(100) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -113,7 +113,7 @@ CREATE TABLE `pendidikan` (
   `institusi` varchar(100) NOT NULL,
   `tahun` varchar(20) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -122,7 +122,7 @@ CREATE TABLE `pendidikan` (
 
 LOCK TABLES `pendidikan` WRITE;
 /*!40000 ALTER TABLE `pendidikan` DISABLE KEYS */;
-INSERT INTO `pendidikan` VALUES (1,'SMA','SMA Negeri 28 Kab.Tangerang','2021-2024'),(2,'S1','Universitas Pembangunan Jaya - Sistem Informasi','2025 - sekarang');
+INSERT INTO `pendidikan` VALUES (1,'SMA','SMA Negeri 28 Kab.Tangerang','2021-2024'),(2,'S1','Universitas Pembangunan Jaya - Sistem Informasi','2025 - sekarang'),(4,'SMA','SMA 7 Tangerang','2021-2024');
 /*!40000 ALTER TABLE `pendidikan` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -139,7 +139,7 @@ CREATE TABLE `pengalaman` (
   `instansi` varchar(100) NOT NULL,
   `periode` varchar(30) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -212,4 +212,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-29 12:08:09
+-- Dump completed on 2026-12-02 20:16:50
